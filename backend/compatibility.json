@@ -1,0 +1,1541 @@
+{
+  "esxi_versions": {
+    "7.0.3": {
+      "compatible_prism_versions": [
+        "5.20",
+        "5.21"
+      ],
+      "upgrade_allowed_to": [
+        "8.0.0"
+      ]
+    },
+    "8.0.0": {
+      "compatible_prism_versions": [
+        "5.21",
+        "5.22"
+      ],
+      "upgrade_allowed_to": [
+        "8.0.1"
+      ]
+    },
+    "8.0.1": {
+      "compatible_prism_versions": [
+        "5.22"
+      ],
+      "upgrade_allowed_to": []
+    }
+  },
+  "prism_versions": {
+    "5.20": {
+      "compatible_esxi": [
+        "7.0.3"
+      ]
+    },
+    "5.21": {
+      "compatible_esxi": [
+        "7.0.3",
+        "8.0.0"
+      ]
+    },
+    "5.22": {
+      "compatible_esxi": [
+        "8.0.0",
+        "8.0.1"
+      ]
+    }
+  },
+  "components": {
+    "host_agent": {
+      "supported_versions": [
+        "2.0.0",
+        "2.1.0",
+        "2.2.0"
+      ]
+    },
+    "cvm": {
+      "supported_versions": [
+        "4.5.0",
+        "4.5.1",
+        "4.5.2"
+      ]
+    },
+    "prism_service": {
+      "supported_versions": [
+        "1.0.0",
+        "1.0.1"
+      ]
+    },
+    "AOS": {
+      "supported_versions": [
+        "5.20",
+        "5.21",
+        "5.22"
+      ]
+    },
+    "NCC": {
+      "supported_versions": [
+        "4.0.0",
+        "4.1.0",
+        "4.2.0"
+      ]
+    },
+    "Foundation": {
+      "supported_versions": [
+        "2.1",
+        "2.2"
+      ]
+    },
+    "Foundation Platform": {
+      "supported_versions": [
+        "1.0",
+        "1.1"
+      ]
+    },
+    "LCM": {
+      "supported_versions": [
+        "1.3",
+        "1.4"
+      ]
+    },
+    "Firmware": {
+      "supported_versions": [
+        "2.90",
+        "3.00"
+      ]
+    }
+  },
+  "demo_clusters": [
+    {
+      "name": "Prism Cluster1",
+      "prism_version": "5.20",
+      "nodes": [
+        {
+          "name": "pc1-node-1",
+          "esxi_version": "7.0.3",
+          "components": {
+            "host_agent": "2.0.0",
+            "cvm": "4.5.0",
+            "prism_service": "1.0.0",
+            "AOS": "5.20",
+            "NCC": "4.0.0",
+            "Foundation": "2.1",
+            "Foundation Platform": "1.0",
+            "LCM": "1.3",
+            "Firmware": "2.90"
+          },
+          "vms": [
+            "pc1-vm1",
+            "pc1-vm2"
+          ],
+          "hardware": "HP DL380 Gen10 Server"
+        },
+        {
+          "name": "pc1-node-2",
+          "esxi_version": "7.0.3",
+          "components": {
+            "host_agent": "2.0.0",
+            "cvm": "4.5.0",
+            "prism_service": "1.0.0",
+            "AOS": "5.20",
+            "NCC": "4.0.0",
+            "Foundation": "2.1",
+            "Foundation Platform": "1.0",
+            "LCM": "1.3",
+            "Firmware": "2.90"
+          },
+          "vms": [
+            "pc1-vm3"
+          ],
+          "hardware": "HP DL380 Gen10 Server"
+        },
+        {
+          "name": "pc1-node-3",
+          "esxi_version": "7.0.3",
+          "components": {
+            "host_agent": "2.1.0",
+            "cvm": "4.5.1",
+            "prism_service": "1.0.1",
+            "AOS": "5.20",
+            "NCC": "4.0.0",
+            "Foundation": "2.1",
+            "Foundation Platform": "1.0",
+            "LCM": "1.3",
+            "Firmware": "2.90"
+          },
+          "vms": [
+            "pc1-vm4"
+          ],
+          "hardware": "HP DL380 Gen10 Server"
+        },
+        {
+          "name": "pc1-node-4",
+          "esxi_version": "7.0.3",
+          "components": {
+            "host_agent": "2.1.0",
+            "cvm": "4.5.0",
+            "prism_service": "1.0.0",
+            "AOS": "5.20",
+            "NCC": "4.0.0",
+            "Foundation": "2.1",
+            "Foundation Platform": "1.0",
+            "LCM": "1.3",
+            "Firmware": "2.90"
+          },
+          "vms": [
+            "pc1-vm5"
+          ],
+          "hardware": "HP DL380 Gen10 Server"
+        },
+        {
+          "name": "pc1-node-5",
+          "esxi_version": "7.0.3",
+          "components": {
+            "host_agent": "2.2.0",
+            "cvm": "4.5.1",
+            "prism_service": "1.0.1",
+            "AOS": "5.20",
+            "NCC": "4.0.0",
+            "Foundation": "2.1",
+            "Foundation Platform": "1.0",
+            "LCM": "1.3",
+            "Firmware": "2.90"
+          },
+          "vms": [
+            "pc1-vm6",
+            "pc1-vm7"
+          ],
+          "hardware": "HP DL380 Gen10 Server"
+        }
+      ],
+      "drs_rules": [
+        {
+          "name": "pc1-web-affinity",
+          "type": "affinity",
+          "vms": [
+            "pc1-vm1",
+            "pc1-vm2"
+          ]
+        },
+        {
+          "name": "pc1-db-anti",
+          "type": "anti-affinity",
+          "vms": [
+            "pc1-vm3",
+            "pc1-vm4"
+          ]
+        },
+        {
+          "name": "pc1-cache-anti",
+          "type": "anti-affinity",
+          "vms": [
+            "pc1-vm5",
+            "pc1-vm6"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Prism Cluster2",
+      "prism_version": "5.21",
+      "nodes": [
+        {
+          "name": "pc2-node-1",
+          "esxi_version": "8.0.0",
+          "components": {
+            "host_agent": "2.1.0",
+            "cvm": "4.5.2",
+            "prism_service": "1.0.1",
+            "AOS": "5.21",
+            "NCC": "4.1.0",
+            "Foundation": "2.2",
+            "Foundation Platform": "1.1",
+            "LCM": "1.4",
+            "Firmware": "3.00"
+          },
+          "vms": [
+            "pc2-vm1",
+            "pc2-vm2"
+          ],
+          "hardware": "HP DL380 Gen10 Server"
+        },
+        {
+          "name": "pc2-node-2",
+          "esxi_version": "8.0.0",
+          "components": {
+            "host_agent": "2.1.0",
+            "cvm": "4.5.2",
+            "prism_service": "1.0.0",
+            "AOS": "5.21",
+            "NCC": "4.1.0",
+            "Foundation": "2.2",
+            "Foundation Platform": "1.1",
+            "LCM": "1.4",
+            "Firmware": "3.00"
+          },
+          "vms": [
+            "pc2-vm3"
+          ],
+          "hardware": "HP DL380 Gen10 Server"
+        },
+        {
+          "name": "pc2-node-3",
+          "esxi_version": "7.0.3",
+          "components": {
+            "host_agent": "2.2.0",
+            "cvm": "4.5.1",
+            "prism_service": "1.0.1",
+            "AOS": "5.21",
+            "NCC": "4.1.0",
+            "Foundation": "2.2",
+            "Foundation Platform": "1.1",
+            "LCM": "1.4",
+            "Firmware": "3.00"
+          },
+          "vms": [
+            "pc2-vm4"
+          ],
+          "hardware": "HP DL380 Gen10 Server"
+        },
+        {
+          "name": "pc2-node-4",
+          "esxi_version": "8.0.0",
+          "components": {
+            "host_agent": "2.1.0",
+            "cvm": "4.5.2",
+            "prism_service": "1.0.1",
+            "AOS": "5.21",
+            "NCC": "4.1.0",
+            "Foundation": "2.2",
+            "Foundation Platform": "1.1",
+            "LCM": "1.4",
+            "Firmware": "3.00"
+          },
+          "vms": [
+            "pc2-vm5"
+          ],
+          "hardware": "HP DL380 Gen10 Server"
+        },
+        {
+          "name": "pc2-node-5",
+          "esxi_version": "7.0.3",
+          "components": {
+            "host_agent": "2.0.0",
+            "cvm": "4.5.0",
+            "prism_service": "1.0.0",
+            "AOS": "5.21",
+            "NCC": "4.1.0",
+            "Foundation": "2.2",
+            "Foundation Platform": "1.1",
+            "LCM": "1.4",
+            "Firmware": "3.00"
+          },
+          "vms": [
+            "pc2-vm6",
+            "pc2-vm7"
+          ],
+          "hardware": "HP DL380 Gen10 Server"
+        }
+      ],
+      "drs_rules": [
+        {
+          "name": "pc2-web-affinity",
+          "type": "affinity",
+          "vms": [
+            "pc2-vm1",
+            "pc2-vm2"
+          ]
+        },
+        {
+          "name": "pc2-db-anti",
+          "type": "anti-affinity",
+          "vms": [
+            "pc2-vm3",
+            "pc2-vm4"
+          ]
+        },
+        {
+          "name": "pc2-cache-affinity",
+          "type": "affinity",
+          "vms": [
+            "pc2-vm6",
+            "pc2-vm7"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Prism Cluster3",
+      "prism_version": "5.22",
+      "nodes": [
+        {
+          "name": "pc3-node-1",
+          "esxi_version": "8.0.1",
+          "components": {
+            "host_agent": "2.2.0",
+            "cvm": "4.5.1",
+            "prism_service": "1.0.1",
+            "AOS": "5.22",
+            "NCC": "4.2.0",
+            "Foundation": "2.2",
+            "Foundation Platform": "1.1",
+            "LCM": "1.4",
+            "Firmware": "3.00"
+          },
+          "vms": [
+            "pc3-vm1",
+            "pc3-vm2"
+          ],
+          "hardware": "HP DL380 Gen10 Server"
+        },
+        {
+          "name": "pc3-node-2",
+          "esxi_version": "8.0.0",
+          "components": {
+            "host_agent": "2.1.0",
+            "cvm": "4.5.2",
+            "prism_service": "1.0.1",
+            "AOS": "5.22",
+            "NCC": "4.2.0",
+            "Foundation": "2.2",
+            "Foundation Platform": "1.1",
+            "LCM": "1.4",
+            "Firmware": "3.00"
+          },
+          "vms": [
+            "pc3-vm3"
+          ],
+          "hardware": "HP DL380 Gen10 Server"
+        },
+        {
+          "name": "pc3-node-3",
+          "esxi_version": "8.0.1",
+          "components": {
+            "host_agent": "2.2.0",
+            "cvm": "4.5.2",
+            "prism_service": "1.0.1",
+            "AOS": "5.22",
+            "NCC": "4.2.0",
+            "Foundation": "2.2",
+            "Foundation Platform": "1.1",
+            "LCM": "1.4",
+            "Firmware": "3.00"
+          },
+          "vms": [
+            "pc3-vm4"
+          ],
+          "hardware": "HP DL380 Gen10 Server"
+        },
+        {
+          "name": "pc3-node-4",
+          "esxi_version": "8.0.0",
+          "components": {
+            "host_agent": "2.1.0",
+            "cvm": "4.5.2",
+            "prism_service": "1.0.0",
+            "AOS": "5.22",
+            "NCC": "4.2.0",
+            "Foundation": "2.2",
+            "Foundation Platform": "1.1",
+            "LCM": "1.4",
+            "Firmware": "3.00"
+          },
+          "vms": [
+            "pc3-vm5"
+          ],
+          "hardware": "HP DL380 Gen10 Server"
+        },
+        {
+          "name": "pc3-node-5",
+          "esxi_version": "8.0.1",
+          "components": {
+            "host_agent": "2.2.0",
+            "cvm": "4.5.2",
+            "prism_service": "1.0.1",
+            "AOS": "5.22",
+            "NCC": "4.2.0",
+            "Foundation": "2.2",
+            "Foundation Platform": "1.1",
+            "LCM": "1.4",
+            "Firmware": "3.00"
+          },
+          "vms": [
+            "pc3-vm6",
+            "pc3-vm7"
+          ],
+          "hardware": "HP DL380 Gen10 Server"
+        }
+      ],
+      "drs_rules": [
+        {
+          "name": "pc3-web-affinity",
+          "type": "affinity",
+          "vms": [
+            "pc3-vm1",
+            "pc3-vm2"
+          ]
+        },
+        {
+          "name": "pc3-db-anti",
+          "type": "anti-affinity",
+          "vms": [
+            "pc3-vm3",
+            "pc3-vm4"
+          ]
+        },
+        {
+          "name": "pc3-cache-affinity",
+          "type": "affinity",
+          "vms": [
+            "pc3-vm6",
+            "pc3-vm7"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Prism Cluster4",
+      "prism_version": "5.21",
+      "nodes": [
+        {
+          "name": "pc4-node-1",
+          "esxi_version": "8.0.0",
+          "components": {
+            "host_agent": "2.1.0",
+            "cvm": "4.5.1",
+            "prism_service": "1.0.0",
+            "AOS": "5.21",
+            "NCC": "4.1.0",
+            "Foundation": "2.2",
+            "Foundation Platform": "1.1",
+            "LCM": "1.4",
+            "Firmware": "3.00"
+          },
+          "vms": [
+            "pc4-vm1",
+            "pc4-vm2"
+          ],
+          "hardware": "HP DL380 Gen10 Server"
+        },
+        {
+          "name": "pc4-node-2",
+          "esxi_version": "7.0.3",
+          "components": {
+            "host_agent": "2.0.0",
+            "cvm": "4.5.0",
+            "prism_service": "1.0.0",
+            "AOS": "5.21",
+            "NCC": "4.1.0",
+            "Foundation": "2.2",
+            "Foundation Platform": "1.1",
+            "LCM": "1.4",
+            "Firmware": "3.00"
+          },
+          "vms": [
+            "pc4-vm3"
+          ],
+          "hardware": "HP DL380 Gen10 Server"
+        },
+        {
+          "name": "pc4-node-3",
+          "esxi_version": "8.0.0",
+          "components": {
+            "host_agent": "2.1.0",
+            "cvm": "4.5.2",
+            "prism_service": "1.0.1",
+            "AOS": "5.21",
+            "NCC": "4.1.0",
+            "Foundation": "2.2",
+            "Foundation Platform": "1.1",
+            "LCM": "1.4",
+            "Firmware": "3.00"
+          },
+          "vms": [
+            "pc4-vm4"
+          ],
+          "hardware": "HP DL380 Gen10 Server"
+        },
+        {
+          "name": "pc4-node-4",
+          "esxi_version": "8.0.0",
+          "components": {
+            "host_agent": "2.2.0",
+            "cvm": "4.5.2",
+            "prism_service": "1.0.1",
+            "AOS": "5.21",
+            "NCC": "4.1.0",
+            "Foundation": "2.2",
+            "Foundation Platform": "1.1",
+            "LCM": "1.4",
+            "Firmware": "3.00"
+          },
+          "vms": [
+            "pc4-vm5"
+          ],
+          "hardware": "HP DL380 Gen10 Server"
+        },
+        {
+          "name": "pc4-node-5",
+          "esxi_version": "7.0.3",
+          "components": {
+            "host_agent": "2.0.0",
+            "cvm": "4.5.0",
+            "prism_service": "1.0.0",
+            "AOS": "5.21",
+            "NCC": "4.1.0",
+            "Foundation": "2.2",
+            "Foundation Platform": "1.1",
+            "LCM": "1.4",
+            "Firmware": "3.00"
+          },
+          "vms": [
+            "pc4-vm6",
+            "pc4-vm7"
+          ],
+          "hardware": "HP DL380 Gen10 Server"
+        }
+      ],
+      "drs_rules": [
+        {
+          "name": "pc4-web-affinity",
+          "type": "affinity",
+          "vms": [
+            "pc4-vm1",
+            "pc4-vm2"
+          ]
+        },
+        {
+          "name": "pc4-db-anti",
+          "type": "anti-affinity",
+          "vms": [
+            "pc4-vm3",
+            "pc4-vm4"
+          ]
+        },
+        {
+          "name": "pc4-cache-affinity",
+          "type": "affinity",
+          "vms": [
+            "pc4-vm6",
+            "pc4-vm7"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Prism Cluster5",
+      "prism_version": "5.22",
+      "nodes": [
+        {
+          "name": "pc5-node-1",
+          "esxi_version": "8.0.0",
+          "components": {
+            "host_agent": "2.1.0",
+            "cvm": "4.5.2",
+            "prism_service": "1.0.0",
+            "AOS": "5.22",
+            "NCC": "4.2.0",
+            "Foundation": "2.2",
+            "Foundation Platform": "1.1",
+            "LCM": "1.4",
+            "Firmware": "3.00"
+          },
+          "vms": [
+            "pc5-vm1",
+            "pc5-vm2"
+          ],
+          "hardware": "HP DL380 Gen10 Server"
+        },
+        {
+          "name": "pc5-node-2",
+          "esxi_version": "8.0.1",
+          "components": {
+            "host_agent": "2.2.0",
+            "cvm": "4.5.2",
+            "prism_service": "1.0.1",
+            "AOS": "5.22",
+            "NCC": "4.2.0",
+            "Foundation": "2.2",
+            "Foundation Platform": "1.1",
+            "LCM": "1.4",
+            "Firmware": "3.00"
+          },
+          "vms": [
+            "pc5-vm3"
+          ],
+          "hardware": "HP DL380 Gen10 Server"
+        },
+        {
+          "name": "pc5-node-3",
+          "esxi_version": "8.0.1",
+          "components": {
+            "host_agent": "2.2.0",
+            "cvm": "4.5.2",
+            "prism_service": "1.0.0",
+            "AOS": "5.22",
+            "NCC": "4.2.0",
+            "Foundation": "2.2",
+            "Foundation Platform": "1.1",
+            "LCM": "1.4",
+            "Firmware": "3.00"
+          },
+          "vms": [
+            "pc5-vm4"
+          ],
+          "hardware": "HP DL380 Gen10 Server"
+        },
+        {
+          "name": "pc5-node-4",
+          "esxi_version": "8.0.0",
+          "components": {
+            "host_agent": "2.1.0",
+            "cvm": "4.5.2",
+            "prism_service": "1.0.1",
+            "AOS": "5.22",
+            "NCC": "4.2.0",
+            "Foundation": "2.2",
+            "Foundation Platform": "1.1",
+            "LCM": "1.4",
+            "Firmware": "3.00"
+          },
+          "vms": [
+            "pc5-vm5"
+          ],
+          "hardware": "HP DL380 Gen10 Server"
+        },
+        {
+          "name": "pc5-node-5",
+          "esxi_version": "8.0.1",
+          "components": {
+            "host_agent": "2.2.0",
+            "cvm": "4.5.2",
+            "prism_service": "1.0.1",
+            "AOS": "5.22",
+            "NCC": "4.2.0",
+            "Foundation": "2.2",
+            "Foundation Platform": "1.1",
+            "LCM": "1.4",
+            "Firmware": "3.00"
+          },
+          "vms": [
+            "pc5-vm6",
+            "pc5-vm7"
+          ],
+          "hardware": "HP DL380 Gen10 Server"
+        }
+      ],
+      "drs_rules": [
+        {
+          "name": "pc5-web-affinity",
+          "type": "affinity",
+          "vms": [
+            "pc5-vm1",
+            "pc5-vm2"
+          ]
+        },
+        {
+          "name": "pc5-db-anti",
+          "type": "anti-affinity",
+          "vms": [
+            "pc5-vm3",
+            "pc5-vm4"
+          ]
+        },
+        {
+          "name": "pc5-cache-affinity",
+          "type": "affinity",
+          "vms": [
+            "pc5-vm6",
+            "pc5-vm7"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Prism Cluster6",
+      "prism_version": "5.20",
+      "nodes": [
+        {
+          "name": "pc6-node-1",
+          "esxi_version": "7.0.3",
+          "components": {
+            "host_agent": "2.0.0",
+            "cvm": "4.5.0",
+            "prism_service": "1.0.0",
+            "AOS": "5.20",
+            "NCC": "4.0.0",
+            "Foundation": "2.1",
+            "Foundation Platform": "1.0",
+            "LCM": "1.3",
+            "Firmware": "2.90"
+          },
+          "vms": [
+            "pc6-vm1",
+            "pc6-vm2"
+          ],
+          "hardware": "HP DL380 Gen10 Server"
+        },
+        {
+          "name": "pc6-node-2",
+          "esxi_version": "7.0.3",
+          "components": {
+            "host_agent": "2.0.0",
+            "cvm": "4.5.1",
+            "prism_service": "1.0.1",
+            "AOS": "5.20",
+            "NCC": "4.0.0",
+            "Foundation": "2.1",
+            "Foundation Platform": "1.0",
+            "LCM": "1.3",
+            "Firmware": "2.90"
+          },
+          "vms": [
+            "pc6-vm3"
+          ],
+          "hardware": "HP DL380 Gen10 Server"
+        },
+        {
+          "name": "pc6-node-3",
+          "esxi_version": "7.0.3",
+          "components": {
+            "host_agent": "2.1.0",
+            "cvm": "4.5.1",
+            "prism_service": "1.0.0",
+            "AOS": "5.20",
+            "NCC": "4.0.0",
+            "Foundation": "2.1",
+            "Foundation Platform": "1.0",
+            "LCM": "1.3",
+            "Firmware": "2.90"
+          },
+          "vms": [
+            "pc6-vm4"
+          ],
+          "hardware": "HP DL380 Gen10 Server"
+        },
+        {
+          "name": "pc6-node-4",
+          "esxi_version": "7.0.3",
+          "components": {
+            "host_agent": "2.1.0",
+            "cvm": "4.5.0",
+            "prism_service": "1.0.0",
+            "AOS": "5.20",
+            "NCC": "4.0.0",
+            "Foundation": "2.1",
+            "Foundation Platform": "1.0",
+            "LCM": "1.3",
+            "Firmware": "2.90"
+          },
+          "vms": [
+            "pc6-vm5"
+          ],
+          "hardware": "HP DL380 Gen10 Server"
+        },
+        {
+          "name": "pc6-node-5",
+          "esxi_version": "7.0.3",
+          "components": {
+            "host_agent": "2.2.0",
+            "cvm": "4.5.1",
+            "prism_service": "1.0.1",
+            "AOS": "5.20",
+            "NCC": "4.0.0",
+            "Foundation": "2.1",
+            "Foundation Platform": "1.0",
+            "LCM": "1.3",
+            "Firmware": "2.90"
+          },
+          "vms": [
+            "pc6-vm6",
+            "pc6-vm7"
+          ],
+          "hardware": "HP DL380 Gen10 Server"
+        }
+      ],
+      "drs_rules": [
+        {
+          "name": "pc6-web-affinity",
+          "type": "affinity",
+          "vms": [
+            "pc6-vm1",
+            "pc6-vm2"
+          ]
+        },
+        {
+          "name": "pc6-db-anti",
+          "type": "anti-affinity",
+          "vms": [
+            "pc6-vm3",
+            "pc6-vm4"
+          ]
+        },
+        {
+          "name": "pc6-cache-affinity",
+          "type": "affinity",
+          "vms": [
+            "pc6-vm6",
+            "pc6-vm7"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Prism Cluster7",
+      "prism_version": "5.22",
+      "nodes": [
+        {
+          "name": "pc7-node-1",
+          "esxi_version": "8.0.1",
+          "components": {
+            "host_agent": "2.2.0",
+            "cvm": "4.5.2",
+            "prism_service": "1.0.1",
+            "AOS": "5.22",
+            "NCC": "4.2.0",
+            "Foundation": "2.2",
+            "Foundation Platform": "1.1",
+            "LCM": "1.4",
+            "Firmware": "3.00"
+          },
+          "vms": [
+            "pc7-vm1",
+            "pc7-vm2"
+          ],
+          "hardware": "HP DL380 Gen10 Server"
+        },
+        {
+          "name": "pc7-node-2",
+          "esxi_version": "8.0.1",
+          "components": {
+            "host_agent": "2.2.0",
+            "cvm": "4.5.2",
+            "prism_service": "1.0.1",
+            "AOS": "5.22",
+            "NCC": "4.2.0",
+            "Foundation": "2.2",
+            "Foundation Platform": "1.1",
+            "LCM": "1.4",
+            "Firmware": "3.00"
+          },
+          "vms": [
+            "pc7-vm3"
+          ],
+          "hardware": "HP DL380 Gen10 Server"
+        },
+        {
+          "name": "pc7-node-3",
+          "esxi_version": "8.0.0",
+          "components": {
+            "host_agent": "2.1.0",
+            "cvm": "4.5.2",
+            "prism_service": "1.0.0",
+            "AOS": "5.22",
+            "NCC": "4.2.0",
+            "Foundation": "2.2",
+            "Foundation Platform": "1.1",
+            "LCM": "1.4",
+            "Firmware": "3.00"
+          },
+          "vms": [
+            "pc7-vm4"
+          ],
+          "hardware": "HP DL380 Gen10 Server"
+        },
+        {
+          "name": "pc7-node-4",
+          "esxi_version": "8.0.0",
+          "components": {
+            "host_agent": "2.1.0",
+            "cvm": "4.5.2",
+            "prism_service": "1.0.1",
+            "AOS": "5.22",
+            "NCC": "4.2.0",
+            "Foundation": "2.2",
+            "Foundation Platform": "1.1",
+            "LCM": "1.4",
+            "Firmware": "3.00"
+          },
+          "vms": [
+            "pc7-vm5"
+          ],
+          "hardware": "HP DL380 Gen10 Server"
+        },
+        {
+          "name": "pc7-node-5",
+          "esxi_version": "8.0.1",
+          "components": {
+            "host_agent": "2.2.0",
+            "cvm": "4.5.2",
+            "prism_service": "1.0.1",
+            "AOS": "5.22",
+            "NCC": "4.2.0",
+            "Foundation": "2.2",
+            "Foundation Platform": "1.1",
+            "LCM": "1.4",
+            "Firmware": "3.00"
+          },
+          "vms": [
+            "pc7-vm6",
+            "pc7-vm7"
+          ],
+          "hardware": "HP DL380 Gen10 Server"
+        }
+      ],
+      "drs_rules": [
+        {
+          "name": "pc7-web-affinity",
+          "type": "affinity",
+          "vms": [
+            "pc7-vm1",
+            "pc7-vm2"
+          ]
+        },
+        {
+          "name": "pc7-db-anti",
+          "type": "anti-affinity",
+          "vms": [
+            "pc7-vm3",
+            "pc7-vm4"
+          ]
+        },
+        {
+          "name": "pc7-cache-affinity",
+          "type": "anti-affinity",
+          "vms": [
+            "pc7-vm5",
+            "pc7-vm6"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Prism Cluster8",
+      "prism_version": "5.21",
+      "nodes": [
+        {
+          "name": "pc8-node-1",
+          "esxi_version": "8.0.0",
+          "components": {
+            "host_agent": "2.1.0",
+            "cvm": "4.5.2",
+            "prism_service": "1.0.1",
+            "AOS": "5.21",
+            "NCC": "4.1.0",
+            "Foundation": "2.2",
+            "Foundation Platform": "1.1",
+            "LCM": "1.4",
+            "Firmware": "3.00"
+          },
+          "vms": [
+            "pc8-vm1",
+            "pc8-vm2"
+          ],
+          "hardware": "HP DL380 Gen10 Server"
+        },
+        {
+          "name": "pc8-node-2",
+          "esxi_version": "8.0.0",
+          "components": {
+            "host_agent": "2.1.0",
+            "cvm": "4.5.1",
+            "prism_service": "1.0.0",
+            "AOS": "5.21",
+            "NCC": "4.1.0",
+            "Foundation": "2.2",
+            "Foundation Platform": "1.1",
+            "LCM": "1.4",
+            "Firmware": "3.00"
+          },
+          "vms": [
+            "pc8-vm3"
+          ],
+          "hardware": "HP DL380 Gen10 Server"
+        },
+        {
+          "name": "pc8-node-3",
+          "esxi_version": "7.0.3",
+          "components": {
+            "host_agent": "2.0.0",
+            "cvm": "4.5.0",
+            "prism_service": "1.0.0",
+            "AOS": "5.21",
+            "NCC": "4.1.0",
+            "Foundation": "2.2",
+            "Foundation Platform": "1.1",
+            "LCM": "1.4",
+            "Firmware": "3.00"
+          },
+          "vms": [
+            "pc8-vm4"
+          ],
+          "hardware": "HP DL380 Gen10 Server"
+        },
+        {
+          "name": "pc8-node-4",
+          "esxi_version": "8.0.0",
+          "components": {
+            "host_agent": "2.2.0",
+            "cvm": "4.5.2",
+            "prism_service": "1.0.1",
+            "AOS": "5.21",
+            "NCC": "4.1.0",
+            "Foundation": "2.2",
+            "Foundation Platform": "1.1",
+            "LCM": "1.4",
+            "Firmware": "3.00"
+          },
+          "vms": [
+            "pc8-vm5"
+          ],
+          "hardware": "HP DL380 Gen10 Server"
+        },
+        {
+          "name": "pc8-node-5",
+          "esxi_version": "7.0.3",
+          "components": {
+            "host_agent": "2.0.0",
+            "cvm": "4.5.0",
+            "prism_service": "1.0.0",
+            "AOS": "5.21",
+            "NCC": "4.1.0",
+            "Foundation": "2.2",
+            "Foundation Platform": "1.1",
+            "LCM": "1.4",
+            "Firmware": "3.00"
+          },
+          "vms": [
+            "pc8-vm6",
+            "pc8-vm7"
+          ],
+          "hardware": "HP DL380 Gen10 Server"
+        }
+      ],
+      "drs_rules": [
+        {
+          "name": "pc8-web-affinity",
+          "type": "affinity",
+          "vms": [
+            "pc8-vm1",
+            "pc8-vm2"
+          ]
+        },
+        {
+          "name": "pc8-db-anti",
+          "type": "anti-affinity",
+          "vms": [
+            "pc8-vm3",
+            "pc8-vm4"
+          ]
+        },
+        {
+          "name": "pc8-cache-affinity",
+          "type": "anti-affinity",
+          "vms": [
+            "pc8-vm6",
+            "pc8-vm7"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Prism Cluster9",
+      "prism_version": "5.20",
+      "nodes": [
+        {
+          "name": "pc9-node-1",
+          "esxi_version": "7.0.3",
+          "components": {
+            "host_agent": "2.0.0",
+            "cvm": "4.5.0",
+            "prism_service": "1.0.0",
+            "AOS": "5.20",
+            "NCC": "4.0.0",
+            "Foundation": "2.1",
+            "Foundation Platform": "1.0",
+            "LCM": "1.3",
+            "Firmware": "2.90"
+          },
+          "vms": [
+            "pc9-vm1",
+            "pc9-vm2"
+          ],
+          "hardware": "HP DL380 Gen10 Server"
+        },
+        {
+          "name": "pc9-node-2",
+          "esxi_version": "7.0.3",
+          "components": {
+            "host_agent": "2.1.0",
+            "cvm": "4.5.1",
+            "prism_service": "1.0.1",
+            "AOS": "5.20",
+            "NCC": "4.0.0",
+            "Foundation": "2.1",
+            "Foundation Platform": "1.0",
+            "LCM": "1.3",
+            "Firmware": "2.90"
+          },
+          "vms": [
+            "pc9-vm3"
+          ],
+          "hardware": "HP DL380 Gen10 Server"
+        },
+        {
+          "name": "pc9-node-3",
+          "esxi_version": "7.0.3",
+          "components": {
+            "host_agent": "2.2.0",
+            "cvm": "4.5.1",
+            "prism_service": "1.0.1",
+            "AOS": "5.20",
+            "NCC": "4.0.0",
+            "Foundation": "2.1",
+            "Foundation Platform": "1.0",
+            "LCM": "1.3",
+            "Firmware": "2.90"
+          },
+          "vms": [
+            "pc9-vm4"
+          ],
+          "hardware": "HP DL380 Gen10 Server"
+        },
+        {
+          "name": "pc9-node-4",
+          "esxi_version": "7.0.3",
+          "components": {
+            "host_agent": "2.0.0",
+            "cvm": "4.5.0",
+            "prism_service": "1.0.0",
+            "AOS": "5.20",
+            "NCC": "4.0.0",
+            "Foundation": "2.1",
+            "Foundation Platform": "1.0",
+            "LCM": "1.3",
+            "Firmware": "2.90"
+          },
+          "vms": [
+            "pc9-vm5"
+          ],
+          "hardware": "HP DL380 Gen10 Server"
+        },
+        {
+          "name": "pc9-node-5",
+          "esxi_version": "7.0.3",
+          "components": {
+            "host_agent": "2.1.0",
+            "cvm": "4.5.1",
+            "prism_service": "1.0.0",
+            "AOS": "5.20",
+            "NCC": "4.0.0",
+            "Foundation": "2.1",
+            "Foundation Platform": "1.0",
+            "LCM": "1.3",
+            "Firmware": "2.90"
+          },
+          "vms": [
+            "pc9-vm6",
+            "pc9-vm7"
+          ],
+          "hardware": "HP DL380 Gen10 Server"
+        }
+      ],
+      "drs_rules": [
+        {
+          "name": "pc9-web-affinity",
+          "type": "affinity",
+          "vms": [
+            "pc9-vm1",
+            "pc9-vm2"
+          ]
+        },
+        {
+          "name": "pc9-db-anti",
+          "type": "anti-affinity",
+          "vms": [
+            "pc9-vm3",
+            "pc9-vm4"
+          ]
+        },
+        {
+          "name": "pc9-cache-affinity",
+          "type": "anti-affinity",
+          "vms": [
+            "pc9-vm6",
+            "pc9-vm7"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Prism Cluster10",
+      "prism_version": "5.22",
+      "nodes": [
+        {
+          "name": "pc10-node-1",
+          "esxi_version": "8.0.1",
+          "components": {
+            "host_agent": "2.2.0",
+            "cvm": "4.5.2",
+            "prism_service": "1.0.1",
+            "AOS": "5.22",
+            "NCC": "4.2.0",
+            "Foundation": "2.2",
+            "Foundation Platform": "1.1",
+            "LCM": "1.4",
+            "Firmware": "3.00"
+          },
+          "vms": [
+            "pc10-vm1",
+            "pc10-vm2"
+          ],
+          "hardware": "HP DL380 Gen10 Server"
+        },
+        {
+          "name": "pc10-node-2",
+          "esxi_version": "8.0.0",
+          "components": {
+            "host_agent": "2.1.0",
+            "cvm": "4.5.2",
+            "prism_service": "1.0.1",
+            "AOS": "5.22",
+            "NCC": "4.2.0",
+            "Foundation": "2.2",
+            "Foundation Platform": "1.1",
+            "LCM": "1.4",
+            "Firmware": "3.00"
+          },
+          "vms": [
+            "pc10-vm3"
+          ],
+          "hardware": "HP DL380 Gen10 Server"
+        },
+        {
+          "name": "pc10-node-3",
+          "esxi_version": "8.0.1",
+          "components": {
+            "host_agent": "2.2.0",
+            "cvm": "4.5.2",
+            "prism_service": "1.0.1",
+            "AOS": "5.22",
+            "NCC": "4.2.0",
+            "Foundation": "2.2",
+            "Foundation Platform": "1.1",
+            "LCM": "1.4",
+            "Firmware": "3.00"
+          },
+          "vms": [
+            "pc10-vm4"
+          ],
+          "hardware": "HP DL380 Gen10 Server"
+        },
+        {
+          "name": "pc10-node-4",
+          "esxi_version": "8.0.1",
+          "components": {
+            "host_agent": "2.2.0",
+            "cvm": "4.5.2",
+            "prism_service": "1.0.1",
+            "AOS": "5.22",
+            "NCC": "4.2.0",
+            "Foundation": "2.2",
+            "Foundation Platform": "1.1",
+            "LCM": "1.4",
+            "Firmware": "3.00"
+          },
+          "vms": [
+            "pc10-vm5"
+          ],
+          "hardware": "HP DL380 Gen10 Server"
+        },
+        {
+          "name": "pc10-node-5",
+          "esxi_version": "8.0.0",
+          "components": {
+            "host_agent": "2.1.0",
+            "cvm": "4.5.2",
+            "prism_service": "1.0.0",
+            "AOS": "5.22",
+            "NCC": "4.2.0",
+            "Foundation": "2.2",
+            "Foundation Platform": "1.1",
+            "LCM": "1.4",
+            "Firmware": "3.00"
+          },
+          "vms": [
+            "pc10-vm6",
+            "pc10-vm7"
+          ],
+          "hardware": "HP DL380 Gen10 Server"
+        }
+      ],
+      "drs_rules": [
+        {
+          "name": "pc10-web-affinity",
+          "type": "affinity",
+          "vms": [
+            "pc10-vm1",
+            "pc10-vm2"
+          ]
+        },
+        {
+          "name": "pc10-db-anti",
+          "type": "anti-affinity",
+          "vms": [
+            "pc10-vm3",
+            "pc10-vm4"
+          ]
+        },
+        {
+          "name": "pc10-cache-affinity",
+          "type": "anti-affinity",
+          "vms": [
+            "pc10-vm6",
+            "pc10-vm7"
+          ]
+        }
+      ]
+    }
+  ],
+  "sample_cluster": {
+    "name": "Prism Cluster1",
+    "prism_version": "5.20",
+    "nodes": [
+      {
+        "name": "pc1-node-1",
+        "esxi_version": "7.0.3",
+        "components": {
+          "host_agent": "2.0.0",
+          "cvm": "4.5.0",
+          "prism_service": "1.0.0",
+          "AOS": "5.20",
+          "NCC": "4.0.0",
+          "Foundation": "2.1",
+          "Foundation Platform": "1.0",
+          "LCM": "1.3",
+          "Firmware": "2.90"
+        },
+        "vms": [
+          "pc1-vm1",
+          "pc1-vm2"
+        ],
+        "hardware": "HP DL380 Gen10 Server"
+      },
+      {
+        "name": "pc1-node-2",
+        "esxi_version": "7.0.3",
+        "components": {
+          "host_agent": "2.0.0",
+          "cvm": "4.5.0",
+          "prism_service": "1.0.0",
+          "AOS": "5.20",
+          "NCC": "4.0.0",
+          "Foundation": "2.1",
+          "Foundation Platform": "1.0",
+          "LCM": "1.3",
+          "Firmware": "2.90"
+        },
+        "vms": [
+          "pc1-vm3"
+        ],
+        "hardware": "HP DL380 Gen10 Server"
+      },
+      {
+        "name": "pc1-node-3",
+        "esxi_version": "7.0.3",
+        "components": {
+          "host_agent": "2.1.0",
+          "cvm": "4.5.1",
+          "prism_service": "1.0.1",
+          "AOS": "5.20",
+          "NCC": "4.0.0",
+          "Foundation": "2.1",
+          "Foundation Platform": "1.0",
+          "LCM": "1.3",
+          "Firmware": "2.90"
+        },
+        "vms": [
+          "pc1-vm4"
+        ],
+        "hardware": "HP DL380 Gen10 Server"
+      },
+      {
+        "name": "pc1-node-4",
+        "esxi_version": "7.0.3",
+        "components": {
+          "host_agent": "2.1.0",
+          "cvm": "4.5.0",
+          "prism_service": "1.0.0",
+          "AOS": "5.20",
+          "NCC": "4.0.0",
+          "Foundation": "2.1",
+          "Foundation Platform": "1.0",
+          "LCM": "1.3",
+          "Firmware": "2.90"
+        },
+        "vms": [
+          "pc1-vm5"
+        ],
+        "hardware": "HP DL380 Gen10 Server"
+      },
+      {
+        "name": "pc1-node-5",
+        "esxi_version": "7.0.3",
+        "components": {
+          "host_agent": "2.2.0",
+          "cvm": "4.5.1",
+          "prism_service": "1.0.1",
+          "AOS": "5.20",
+          "NCC": "4.0.0",
+          "Foundation": "2.1",
+          "Foundation Platform": "1.0",
+          "LCM": "1.3",
+          "Firmware": "2.90"
+        },
+        "vms": [
+          "pc1-vm6",
+          "pc1-vm7"
+        ],
+        "hardware": "HP DL380 Gen10 Server"
+      }
+    ],
+    "drs_rules": [
+      {
+        "name": "pc1-web-affinity",
+        "type": "affinity",
+        "vms": [
+          "pc1-vm1",
+          "pc1-vm2"
+        ]
+      },
+      {
+        "name": "pc1-db-anti",
+        "type": "anti-affinity",
+        "vms": [
+          "pc1-vm3",
+          "pc1-vm4"
+        ]
+      },
+      {
+        "name": "pc1-cache-anti",
+        "type": "anti-affinity",
+        "vms": [
+          "pc1-vm5",
+          "pc1-vm6"
+        ]
+      }
+    ]
+  },
+  "hardware_models": {
+    "HP DL380 Gen10 Server": {
+      "supported_esxi_versions": [
+        "7.0.3",
+        "8.0.0",
+        "8.0.1"
+      ],
+      "recommended_firmware_versions": [
+        "2.90",
+        "3.00"
+      ]
+    }
+  }
+}

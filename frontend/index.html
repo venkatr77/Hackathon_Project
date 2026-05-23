@@ -1,0 +1,39 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Nutanix Readiness Chat</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Nutanix Prism Cluster Upgrade Readyness Validator — Chat Bot</h1>
+      <div class="tagline">Prism and ESXi upgrade readiness for Nutanix clusters.</div>
+      <div class="preface">
+        <strong>Data available:</strong> ESXi versions, Prism versions, sample cluster nodes, hardware compatibility, and upgrade paths.
+        <div class="samples"><strong>Chat flow:</strong>
+          <ul>
+            <li>Enter a cluster name in the form "Prism ClusterN" where N is 1-10.</li>
+            <li>Enter a target ESXi version and Prism version.</li>
+            <li>Review the upgrade validation and remediation actions.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div id="chat" class="chat"></div>
+
+      <!-- Removed optional form controls to simplify the chat UI -->
+
+      <div class="composer">
+        <input id="query" placeholder="Ask about ESXi/Prism compatibility..." />
+        <button id="send">Send</button>
+        <button id="dashboard">Generate Dashboard</button>
+      </div>
+
+      <div id="summaryCards" class="summary"></div>
+      <div id="details" class="details"></div>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+  </html>
